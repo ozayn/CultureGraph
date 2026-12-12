@@ -2,15 +2,26 @@ import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/button-link";
 import { api } from "@/lib/api";
-import type { Visit } from "@/lib/types";
+import { EntryThumbnail } from "@/components/ui/entry-thumbnail";
+import type { Artwork, Visit } from "@/lib/types";
 import { formatCalendarDate } from "@/lib/calendar-date";
 
-export default async function HomePage() {
+export default async function HomePage({
+  searchParams,
+}: {
+  searchParams: Promise<{ view?: string }>;
+}) {
+  const gallery = (await searchParams).view === "artworks";
+  let artworks: Artwork[] = [];
   let visits: Visit[] = [];
   let error: string | null = null;
 
   try {
-    visits = await api.get<Visit[]>("/api/visits");
+    if (gallery) {
+      artworks = await api.get<Artwork[]>("/api/artworks");
+    } else {
+      visits = await api.get<Visit[]>("/api/visits");
+    }
   } catch (e) {
     error = e instanceof Error ? e.message : "Unable to reach the API.";
   }
@@ -40,19 +51,42 @@ export default async function HomePage() {
 
       <section className="space-y-3">
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className="font-heading text-xl">Recent visits</h3>
-          <Link
+          <h3 className="font-heading text-xl">{gallery ? "All artworks" : "Recent visits"}</h3>
+          <nav aria-label="Homepage view" className="flex gap-1 rounded-lg border border-border p-1">
+            <Link href="/" aria-current={gallery ? undefined : "page"} className={`rounded-md px-3 py-2 text-sm ${!gallery ? "bg-muted font-medium" : "text-muted-foreground"}`}>Visits</Link>
+            <Link href="/?view=artworks" aria-current={gallery ? "page" : undefined} className={`rounded-md px-3 py-2 text-sm ${gallery ? "bg-muted font-medium" : "text-muted-foreground"}`}>Artworks</Link>
+          </nav>
+          {!gallery && <Link
             href="/visits"
             className="min-h-11 py-2 text-sm text-muted-foreground hover:text-foreground"
           >
             See all
-          </Link>
+          </Link>}
         </div>
 
         {error ? (
           <p className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
-            {error} Start the stack with <code>scripts/dev.sh</code>.
+            Unable to load {gallery ? "artworks" : "visits"}. Please try again.
           </p>
+        ) : gallery ? (
+          artworks.length === 0 ? (
+            <p className="text-muted-foreground">No artworks yet.</p>
+          ) : (
+            <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3">
+              {artworks.map((artwork) => (
+                <li key={artwork.id}>
+                  <Link href={`/artworks/${artwork.id}`} className="block h-full overflow-hidden rounded-xl border border-border bg-card transition-colors hover:bg-muted/50 focus-visible:outline-2 focus-visible:outline-ring">
+                    <EntryThumbnail artwork={artwork} imageKind="detail" alt={artwork.title ?? "Untitled artwork"} className="h-56 w-full rounded-none object-contain bg-muted/30 p-2 ring-0 sm:h-64" />
+                    <div className="space-y-1 p-3">
+                      <p className="font-medium">{artwork.title || "Untitled artwork"}</p>
+                      {artwork.artist && <p className="text-sm text-muted-foreground">{artwork.artist}</p>}
+                      {artwork.year_period && <p className="text-sm text-muted-foreground">{artwork.year_period}</p>}
+                    </div>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )
         ) : visits.length === 0 ? (
           <p className="text-muted-foreground">No visits yet.</p>
         ) : (
