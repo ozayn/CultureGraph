@@ -1,5 +1,7 @@
 "use client";
 
+import { MuseumIcon } from "@/components/museums/museum-icon";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
@@ -219,7 +221,7 @@ export function VisitDetailClient({
               <p className="text-sm text-muted-foreground">
                 {formatCalendarDate(visit.visit_date)} · {visit.city}
               </p>
-              <h1 className="font-heading text-2xl font-normal sm:text-3xl">{visit.museum_name}</h1>
+              <div className="mt-2 flex items-center gap-3"><MuseumIcon name={visit.museum_name} city={visit.city} className="h-12 w-14" /><h1 className="font-heading text-2xl font-normal sm:text-3xl">{visit.museum_name}</h1></div>
             </div>
             {canEdit ? (
               <AdminActionsMenu

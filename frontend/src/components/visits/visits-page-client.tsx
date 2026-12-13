@@ -1,5 +1,7 @@
 "use client";
 
+import { MuseumIcon } from "@/components/museums/museum-icon";
+
 import Link from "next/link";
 import { formatCalendarDate } from "@/lib/calendar-date";
 
@@ -49,7 +51,7 @@ export function VisitsPageClient({ visits, showForm, error }: VisitsPageClientPr
                   href={`/visits/${visit.id}`}
                   className="block min-h-11 rounded-xl border border-border bg-card p-4 transition-colors active:bg-muted/50"
                 >
-                  <p className="font-medium">{visit.museum_name}</p>
+                  <div className="flex items-center gap-3"><MuseumIcon name={visit.museum_name} city={visit.city} /><p className="font-medium">{visit.museum_name}</p></div>
                   <p className="mt-1 text-sm text-muted-foreground">
                     {visit.city} · {formatCalendarDate(visit.visit_date)}
                   </p>
