@@ -95,3 +95,26 @@ async def test_upload_and_delete_label_image(auth_headers: dict[str, str]) -> No
     cleared = delete_response.json()
     assert cleared["label_image_url"] is None
     assert cleared["label_ocr_text"] is None
+
+
+@pytest.mark.asyncio
+async def test_label_ocr_initialization_failure_preserves_upload(monkeypatch):
+    from app.services.label_ocr import extract_label_ocr_text
+
+    def unavailable_provider():
+        raise RuntimeError("provider initialization failed")
+
+    monkeypatch.setattr("app.services.label_ocr.get_label_ocr_provider", unavailable_provider)
+    assert await extract_label_ocr_text(_make_png_bytes(), filename="label.png") is None
+
+
+@pytest.mark.asyncio
+async def test_label_ocr_unexpected_request_failure_preserves_upload(monkeypatch):
+    from app.services.label_ocr import extract_label_ocr_text
+
+    class UnavailableProvider:
+        async def extract_text(self, *args, **kwargs):
+            raise RuntimeError("provider request failed")
+
+    monkeypatch.setattr("app.services.label_ocr.get_label_ocr_provider", UnavailableProvider)
+    assert await extract_label_ocr_text(_make_png_bytes(), filename="label.png") is None

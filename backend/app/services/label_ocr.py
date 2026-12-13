@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import base64
 import io
 import logging
@@ -115,5 +116,13 @@ async def extract_label_ocr_text(
     filename: str | None = None,
     content_type: str | None = None,
 ) -> str | None:
-    provider = get_label_ocr_provider()
-    return await provider.extract_text(data, filename=filename, content_type=content_type)
+    try:
+        provider = get_label_ocr_provider()
+        return await asyncio.wait_for(
+            provider.extract_text(data, filename=filename, content_type=content_type),
+            timeout=15.0,
+        )
+    except Exception as exc:
+        # OCR is optional. A provider failure must not discard a valid label upload.
+        logger.warning("Label OCR unavailable (%s); preserving uploaded label", type(exc).__name__)
+        return None
