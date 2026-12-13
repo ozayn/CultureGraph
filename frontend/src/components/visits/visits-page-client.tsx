@@ -1,9 +1,7 @@
 "use client";
 
-import { MuseumIcon } from "@/components/museums/museum-icon";
+import { MuseumVisitGroups } from "@/components/museums/museum-visit-groups";
 
-import Link from "next/link";
-import { formatCalendarDate } from "@/lib/calendar-date";
 
 import { AuthGate } from "@/components/auth/auth-gate";
 import { VisitForm } from "@/components/visits/visit-form";
@@ -24,7 +22,7 @@ export function VisitsPageClient({ visits, showForm, error }: VisitsPageClientPr
       <section className="space-y-2">
         <h2 className="font-heading text-2xl font-normal sm:text-3xl">Visits</h2>
         <p className="text-base text-muted-foreground">
-          A chronological record of museum visits and saved works.
+          Your museums, with each visit gathered in one place.
         </p>
       </section>
 
@@ -36,7 +34,7 @@ export function VisitsPageClient({ visits, showForm, error }: VisitsPageClientPr
       ) : null}
 
       <section className="space-y-3">
-        <h3 className="font-heading text-xl">All visits</h3>
+        <h3 className="font-heading text-xl">Museums</h3>
         {error ? (
           <p className="rounded-xl border border-dashed border-border px-4 py-6 text-sm text-muted-foreground">
             {error} Check <code>NEXT_PUBLIC_API_URL</code> and that the API is running.
@@ -44,26 +42,7 @@ export function VisitsPageClient({ visits, showForm, error }: VisitsPageClientPr
         ) : visits.length === 0 ? (
           <p className="text-muted-foreground">No visits recorded yet.</p>
         ) : (
-          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {visits.map((visit) => (
-              <li key={visit.id}>
-                <Link
-                  href={`/visits/${visit.id}`}
-                  className="block min-h-11 rounded-xl border border-border bg-card p-4 transition-colors active:bg-muted/50"
-                >
-                  <div className="flex items-center gap-3"><MuseumIcon name={visit.museum_name} city={visit.city} /><p className="font-medium">{visit.museum_name}</p></div>
-                  <p className="mt-1 text-sm text-muted-foreground">
-                    {visit.city} · {formatCalendarDate(visit.visit_date)}
-                  </p>
-                  {visit.notes ? (
-                    <p className="mt-2 line-clamp-2 text-sm leading-relaxed text-muted-foreground">
-                      {visit.notes}
-                    </p>
-                  ) : null}
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <MuseumVisitGroups visits={visits} />
         )}
       </section>
     </div>

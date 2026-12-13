@@ -1,11 +1,10 @@
-import { MuseumIcon } from "@/components/museums/museum-icon";
+import { MuseumVisitGroups } from "@/components/museums/museum-visit-groups";
 import Link from "next/link";
 
 import { ButtonLink } from "@/components/ui/button-link";
 import { api } from "@/lib/api";
 import { EntryThumbnail } from "@/components/ui/entry-thumbnail";
 import type { Artwork, Visit } from "@/lib/types";
-import { formatCalendarDate } from "@/lib/calendar-date";
 
 export default async function HomePage({
   searchParams,
@@ -52,7 +51,7 @@ export default async function HomePage({
 
       <section className="space-y-3">
         <div className="flex items-baseline justify-between gap-4">
-          <h3 className="font-heading text-xl">{gallery ? "All artworks" : "Recent visits"}</h3>
+          <h3 className="font-heading text-xl">{gallery ? "All artworks" : "Museums"}</h3>
           <nav aria-label="Homepage view" className="flex gap-1 rounded-lg border border-border p-1">
             <Link href="/" aria-current={gallery ? undefined : "page"} className={`rounded-md px-3 py-2 text-sm ${!gallery ? "bg-muted font-medium" : "text-muted-foreground"}`}>Visits</Link>
             <Link href="/?view=artworks" aria-current={gallery ? "page" : undefined} className={`rounded-md px-3 py-2 text-sm ${gallery ? "bg-muted font-medium" : "text-muted-foreground"}`}>Artworks</Link>
@@ -91,22 +90,7 @@ export default async function HomePage({
         ) : visits.length === 0 ? (
           <p className="text-muted-foreground">No visits yet.</p>
         ) : (
-          <ul className="grid grid-cols-1 gap-3 md:grid-cols-2">
-            {visits.slice(0, 6).map((visit) => (
-              <li key={visit.id}>
-                <Link
-                  href={`/visits/${visit.id}`}
-                  className="block min-h-11 rounded-xl border border-border bg-card p-4 transition-colors active:bg-muted/50"
-                >
-                  <div className="flex items-center gap-3"><MuseumIcon name={visit.museum_name} city={visit.city} /><p className="font-medium">{visit.museum_name}</p></div>
-                  <p className="mt-1 text-sm text-muted-foreground">{visit.city}</p>
-                  <p className="mt-2 text-sm text-muted-foreground">
-                    {formatCalendarDate(visit.visit_date)}
-                  </p>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          <MuseumVisitGroups visits={visits} limit={6} />
         )}
       </section>
     </div>
