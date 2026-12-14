@@ -1,9 +1,15 @@
+"use client";
+
+import { useId, useState } from "react";
 import Link from "next/link";
+import { Button } from "@/components/ui/button";
 import { MuseumIcon } from "@/components/museums/museum-icon";
 import { formatCalendarDate } from "@/lib/calendar-date";
 import type { Visit } from "@/lib/types";
 
 export function MuseumVisitGroups({ visits, limit }: { visits: Visit[]; limit?: number }) {
+  const [visibleCount, setVisibleCount] = useState(limit ?? 6);
+  const venuesId = useId();
   const groups = new Map<string, Visit[]>();
   const normalize = (value: string) => value.trim().replace(/\s+/g, " ").toLocaleLowerCase();
   for (const visit of visits) {
@@ -17,8 +23,9 @@ export function MuseumVisitGroups({ visits, limit }: { visits: Visit[]; limit?: 
   ).sort((a, b) => b[0].visit_date.localeCompare(a[0].visit_date));
 
   return (
-    <ul className="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
-      {museums.slice(0, limit).map((group) => {
+    <div className="space-y-4">
+    <ul id={venuesId} className="grid grid-cols-1 items-start gap-3 md:grid-cols-2">
+      {museums.slice(0, limit === undefined ? museums.length : visibleCount).map((group) => {
         const latest = group[0];
         return (
           <li key={`${latest.museum_name}:${latest.city}`}>
@@ -49,5 +56,17 @@ export function MuseumVisitGroups({ visits, limit }: { visits: Visit[]; limit?: 
         );
       })}
     </ul>
+    {limit !== undefined && visibleCount < museums.length && (
+      <div className="flex justify-center">
+        <Button
+          variant="outline"
+          aria-controls={venuesId}
+          onClick={() => setVisibleCount((count) => count + Math.max(1, limit))}
+        >
+          Show more venues
+        </Button>
+      </div>
+    )}
+    </div>
   );
 }
