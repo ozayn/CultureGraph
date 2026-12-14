@@ -319,7 +319,6 @@ class ClaudeResearchProvider:
             message = await self._client.messages.create(
                 model=settings.anthropic_model,
                 max_tokens=settings.anthropic_max_tokens,
-                temperature=0.2,
                 messages=[{"role": "user", "content": content}],
             )
         except AuthenticationError as exc:

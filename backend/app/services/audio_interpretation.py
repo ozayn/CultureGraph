@@ -133,7 +133,6 @@ class ClaudeInterpretationProvider:
             message = await self._client.messages.create(
                 model=settings.anthropic_model,
                 max_tokens=settings.anthropic_max_tokens,
-                temperature=0.2,
                 messages=[
                     {"role": "user", "content": INTERPRETATION_PROMPT + "\n\n" + user_prompt}
                 ],

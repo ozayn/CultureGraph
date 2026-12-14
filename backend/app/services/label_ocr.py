@@ -71,7 +71,6 @@ class ClaudeLabelOcrProvider:
             message = await self._client.messages.create(
                 model=settings.anthropic_model,
                 max_tokens=1024,
-                temperature=0,
                 messages=[
                     {
                         "role": "user",
