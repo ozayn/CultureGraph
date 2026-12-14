@@ -21,6 +21,12 @@ function buildingShape(name: string, city: string): ReactNode {
   if (museum.includes("british museum")) {
     return <><path d="M5 35h38M7 31h34M7 16 24 6l17 10zM10 19v12m6-12v12m8-12v12m8-12v12m6-12v12M6 16h36" /></>;
   }
+  if (museum.includes("portrait") && location.includes("london")) {
+    return <><path d="M5 35h38M7 32V10h34v22M5 10h38M9 6h30M12 6v4m24-4v4M7 18h34M11 15v-2m7 2v-2m6 2v-2m6 2v-2m7 2v-2M11 32v-8a3 3 0 0 1 6 0v8m4 0v-8a3 3 0 0 1 6 0v8m4 0v-8a3 3 0 0 1 6 0v8" /></>;
+  }
+  if (museum.includes("museum of london") && museum.includes("london wall")) {
+    return <><path d="M4 35h40M7 20V8h29v10M7 12h29M11 8v4m5-4v4m5-4v4m5-4v4m5-4v4M6 21q18-9 36 0v11q-18 5-36 0zM6 24q18-8 36 0M12 28h24" /></>;
+  }
   if (museum.includes("national gallery") && (location.includes("london") || !museum.includes("of art"))) {
     return <><path d="M4 35h40M6 31h36M7 31V20h34v11M19 20v-6h10v6M18 14a6 6 0 0 1 12 0M24 8V5M4 20h40M11 24v7m6-7v7m7-7v7m7-7v7m6-7v7" /></>;
   }
