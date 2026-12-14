@@ -16,6 +16,7 @@ class Settings(BaseSettings):
     anthropic_model: str = "claude-sonnet-4-6"
     anthropic_timeout_seconds: float = 120.0
     anthropic_max_tokens: int = 2048
+    anthropic_research_max_tokens: int = 8192
     jwt_secret: str | None = None
     jwt_expiration_days: int = 7
     google_client_id: str | None = None

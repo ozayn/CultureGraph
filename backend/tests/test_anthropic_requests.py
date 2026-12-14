@@ -13,15 +13,17 @@ from PIL import Image
 from app.services.audio_interpretation import ClaudeInterpretationProvider
 from app.services.claude_research import ClaudeResearchProvider
 from app.services.label_ocr import ClaudeLabelOcrProvider
+from app.services.research import ResearchProviderError
 
 
 class AnthropicRequestTests(unittest.IsolatedAsyncioTestCase):
-    def make_client(self, response_text):
+    def make_client(self, response_text, *, stop_reason="end_turn"):
         client = AsyncAnthropic(api_key="test-key")
         signature = inspect.signature(client.messages.create)
         self.request = AsyncMock(
             return_value=SimpleNamespace(
-                content=[SimpleNamespace(type="text", text=response_text)]
+                content=[SimpleNamespace(type="text", text=response_text)],
+                stop_reason=stop_reason,
             ),
         )
 
@@ -44,6 +46,14 @@ class AnthropicRequestTests(unittest.IsolatedAsyncioTestCase):
                 provider = ClaudeResearchProvider("test-key")
             draft = await provider.generate_research({"title": "Portrait"})
         self.assertEqual(draft.historical_context, "A seated figure.")
+        self.request.assert_awaited_once()
+
+    async def test_truncated_research_is_reported_before_json_parsing(self):
+        async with self.make_client('{"historical_context": "cut off', stop_reason="max_tokens") as client:
+            with patch("app.services.claude_research.AsyncAnthropic", return_value=client):
+                provider = ClaudeResearchProvider("test-key")
+            with self.assertRaisesRegex(ResearchProviderError, "response limit"):
+                await provider.generate_research({"title": "Portrait"})
         self.request.assert_awaited_once()
 
     async def test_label_request_transcribes_an_image_with_installed_sdk(self):

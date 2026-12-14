@@ -38,7 +38,8 @@ Templates:
 | `ANTHROPIC_API_KEY` | — | Research, enrichment, label OCR |
 | `ANTHROPIC_MODEL` | `claude-sonnet-4-6` | Model name |
 | `ANTHROPIC_TIMEOUT_SECONDS` | `120` | Request timeout |
-| `ANTHROPIC_MAX_TOKENS` | `2048` | Max response tokens |
+| `ANTHROPIC_MAX_TOKENS` | `2048` | Max response tokens for note interpretation |
+| `ANTHROPIC_RESEARCH_MAX_TOKENS` | `8192` | Max response tokens for structured artwork research |
 
 Used for: artwork enrichment, standalone research, wall-label OCR.
 

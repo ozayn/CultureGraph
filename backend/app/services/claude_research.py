@@ -318,7 +318,7 @@ class ClaudeResearchProvider:
         try:
             message = await self._client.messages.create(
                 model=settings.anthropic_model,
-                max_tokens=settings.anthropic_max_tokens,
+                max_tokens=settings.anthropic_research_max_tokens,
                 messages=[{"role": "user", "content": content}],
             )
         except AuthenticationError as exc:
@@ -341,6 +341,11 @@ class ClaudeResearchProvider:
             raise ResearchProviderError(
                 f"Anthropic API error ({exc.status_code}): {exc.message}"
             ) from exc
+
+        if getattr(message, "stop_reason", None) == "max_tokens":
+            raise ResearchProviderError(
+                "AI analysis reached its response limit before finishing. Please try again."
+            )
 
         text_blocks = [
             block.text for block in message.content if getattr(block, "type", None) == "text"
