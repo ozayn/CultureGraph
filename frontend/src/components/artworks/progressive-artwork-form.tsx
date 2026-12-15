@@ -15,6 +15,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { PhotoCaptureDateSuggestion } from "@/components/artworks/photo-capture-date-suggestion";
 import { AudioNotePanel } from "@/components/audio-notes/audio-note-panel";
 import { api } from "@/lib/api";
+import { TourLearningEditor } from "@/components/ui/tour-learning-editor";
 import type { ArtworkImageRegion } from "@/lib/artwork-region";
 import { prepareArtworkUploadFile } from "@/lib/prepare-artwork-upload";
 import {
@@ -62,6 +63,7 @@ export function ProgressiveArtworkForm({
   const [medium, setMedium] = useState(artwork?.medium ?? "");
   const [personalNotes, setPersonalNotes] = useState(artwork?.personal_notes ?? "");
   const [tourNotes, setTourNotes] = useState(artwork?.tour_notes ?? "");
+  const [tourLearning, setTourLearning] = useState(artwork?.tour_learning ?? []);
   const [isHidden, setIsHidden] = useState(artwork?.is_hidden ?? false);
   const [photo, setPhoto] = useState<File | null>(null);
   const [pendingRegion, setPendingRegion] = useState<ArtworkImageRegion | null>(null);
@@ -134,7 +136,7 @@ export function ProgressiveArtworkForm({
       return;
     }
 
-    if (saved.captured_date_source !== "exif" || !saved.captured_at) {
+    if ((artwork && !photo) || saved.captured_date_source !== "exif" || !saved.captured_at) {
       onComplete?.(saved);
     }
   }
@@ -170,6 +172,7 @@ export function ProgressiveArtworkForm({
           ? personalNotes.trim()
           : artwork?.personal_notes ?? null,
       tour_notes: includeDetails ? tourNotes.trim() || null : artwork?.tour_notes ?? null,
+      tour_learning: includeDetails ? tourLearning.filter((card) => card.title.trim() && card.body.trim()) : artwork?.tour_learning ?? [],
       visit_id: visitId ?? artwork?.visit_id ?? null,
     };
 
@@ -407,6 +410,7 @@ export function ProgressiveArtworkForm({
           <div className="space-y-2">
             <Label htmlFor="artwork-tour-notes">From the tour</Label>
             <Textarea id="artwork-tour-notes" value={tourNotes} onChange={(event) => setTourNotes(event.target.value)} rows={5} placeholder="Your original notes from the tour" />
+            <TourLearningEditor value={tourLearning} onChange={setTourLearning} />
           </div>
           {artwork ? (
             <label className="flex items-center gap-3 text-sm">

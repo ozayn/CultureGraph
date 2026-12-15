@@ -484,7 +484,7 @@ export function ArtworkDetailClient({
         />
       </div>
 
-      <div className="px-4 sm:px-0"><TourNotes notes={artwork.tour_notes} /></div>
+      <div className="px-4 sm:px-0"><TourNotes notes={artwork.tour_notes} learning={artwork.tour_learning} /></div>
 
       <section className="px-4 sm:px-0">
         {canEdit ? (

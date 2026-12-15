@@ -28,12 +28,19 @@ class AnnotationCategory(str, Enum):
     material = "material"
 
 
+class TourLearningCard(BaseModel):
+    note_excerpt: str = Field(default="", max_length=600)
+    title: str = Field(min_length=1, max_length=120)
+    body: str = Field(min_length=1, max_length=2500)
+
+
 class VisitBase(BaseModel):
     museum_name: str = Field(min_length=1, max_length=255)
     city: str = Field(min_length=1, max_length=255)
     visit_date: date
     notes: str | None = None
     tour_notes: str | None = None
+    tour_learning: list[TourLearningCard] = Field(default_factory=list, max_length=12)
 
 
 class VisitCreate(VisitBase):
@@ -46,6 +53,7 @@ class VisitUpdate(BaseModel):
     visit_date: date | None = None
     notes: str | None = None
     tour_notes: str | None = None
+    tour_learning: list[TourLearningCard] = Field(default_factory=list, max_length=12)
 
 
 class VisitRead(VisitBase):
@@ -142,6 +150,7 @@ class ArtworkBase(BaseModel):
     catalog_rights_label: str | None = None
     personal_notes: str | None = None
     tour_notes: str | None = None
+    tour_learning: list[TourLearningCard] = Field(default_factory=list, max_length=12)
     label_image_url: str | None = None
     label_image_thumbnail_url: str | None = None
     label_ocr_text: str | None = None
@@ -177,6 +186,7 @@ class ArtworkUpdate(BaseModel):
     catalog_rights_label: str | None = None
     personal_notes: str | None = None
     tour_notes: str | None = None
+    tour_learning: list[TourLearningCard] = Field(default_factory=list, max_length=12)
     visit_id: int | None = None
 
     @field_validator("title", mode="before")
@@ -200,8 +210,9 @@ class ArtworkRead(ArtworkBase):
         from app.services.artwork_image_urls import normalize_artwork_image_fields
 
         parsed = handler(value)
-        normalized = normalize_artwork_image_fields(parsed.model_dump())
-        return cls.model_construct(**normalized)
+        original = parsed.model_dump()
+        normalized = normalize_artwork_image_fields(original)
+        return parsed.model_copy(update={key: item for key, item in normalized.items() if item != original.get(key)})
 
 
 class ArtworkImageRegionUpdate(BaseModel):

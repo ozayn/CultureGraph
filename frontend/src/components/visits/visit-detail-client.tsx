@@ -251,7 +251,7 @@ export function VisitDetailClient({
           ) : null}
         </section>
 
-        <TourNotes notes={visit.tour_notes} />
+        <TourNotes notes={visit.tour_notes} learning={visit.tour_learning} />
 
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-3">

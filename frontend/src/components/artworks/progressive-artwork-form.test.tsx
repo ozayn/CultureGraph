@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ProgressiveArtworkForm } from "@/components/artworks/progressive-artwork-form";
 
 const postMock = vi.fn();
+const putMock = vi.fn();
 const uploadMock = vi.fn();
 const pushMock = vi.fn();
 const prepareMock = vi.fn();
@@ -17,7 +18,7 @@ const getMock = vi.fn();
 vi.mock("@/lib/api", () => ({
   api: {
     post: (...args: unknown[]) => postMock(...args),
-    put: vi.fn(),
+    put: (...args: unknown[]) => putMock(...args),
     get: (...args: unknown[]) => getMock(...args),
     upload: (...args: unknown[]) => uploadMock(...args),
   },
@@ -39,6 +40,7 @@ describe("ProgressiveArtworkForm", () => {
       revokeObjectURL: vi.fn(),
     });
     postMock.mockReset();
+    putMock.mockReset();
     uploadMock.mockReset();
     pushMock.mockReset();
     prepareMock.mockReset();
@@ -77,6 +79,7 @@ describe("ProgressiveArtworkForm", () => {
         museum_gallery: null,
         personal_notes: null,
         tour_notes: null,
+        tour_learning: [],
         visit_id: 1,
       });
       expect(prepareMock).toHaveBeenCalled();
@@ -154,4 +157,16 @@ describe("ProgressiveArtworkForm", () => {
       expect(screen.getByRole("button", { name: "Try again" })).toBeInTheDocument();
     });
   });
+});
+
+
+it("completes a note-only edit even when the existing photo has an EXIF date", async () => {
+  const existing = { id: 22, title: "Four Dancers", captured_date_source: "exif", captured_at: "2025-12-09T20:00:00Z", tour_notes: "Cropping", tour_learning: [] };
+  putMock.mockResolvedValueOnce(existing);
+  const onComplete = vi.fn();
+  render(<ProgressiveArtworkForm artwork={existing as import("@/lib/types").Artwork} onComplete={onComplete} />);
+  fireEvent.click(screen.getByRole("button", { name: "Add details first" }));
+  fireEvent.click(screen.getByRole("button", { name: "Save with details" }));
+  await waitFor(() => expect(onComplete).toHaveBeenCalledWith(existing));
+  cleanup();
 });

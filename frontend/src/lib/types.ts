@@ -54,6 +54,12 @@ export interface AudioNote {
   created_at: string;
 }
 
+export interface TourLearningCard {
+  note_excerpt: string;
+  title: string;
+  body: string;
+}
+
 export interface Visit {
   id: number;
   museum_name: string;
@@ -61,6 +67,7 @@ export interface Visit {
   visit_date: string;
   notes: string | null;
   tour_notes?: string | null;
+  tour_learning?: TourLearningCard[];
   created_at: string;
 }
 
@@ -102,6 +109,7 @@ export interface Artwork {
   catalog_rights_label: string | null;
   personal_notes: string | null;
   tour_notes?: string | null;
+  tour_learning?: TourLearningCard[];
   label_image_url: string | null;
   label_image_thumbnail_url: string | null;
   label_ocr_text: string | null;

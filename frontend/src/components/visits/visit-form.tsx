@@ -8,6 +8,7 @@ import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
+import { TourLearningEditor } from "@/components/ui/tour-learning-editor";
 import { todayCalendarDate } from "@/lib/calendar-date";
 import type { Visit } from "@/lib/types";
 
@@ -34,6 +35,7 @@ export function VisitForm({
   );
   const [notes, setNotes] = useState(visit?.notes ?? "");
   const [tourNotes, setTourNotes] = useState(visit?.tour_notes ?? "");
+  const [tourLearning, setTourLearning] = useState(visit?.tour_learning ?? []);
 
   async function saveVisit(includeNotes: boolean) {
     if (!museumName.trim() || !city.trim() || !visitDate) {
@@ -50,6 +52,7 @@ export function VisitForm({
       visit_date: visitDate,
       notes: includeNotes && notes.trim() ? notes.trim() : null,
       tour_notes: includeNotes ? tourNotes.trim() || null : visit?.tour_notes ?? null,
+      tour_learning: includeNotes ? tourLearning.filter((card) => card.title.trim() && card.body.trim()) : visit?.tour_learning ?? [],
     };
 
     try {
@@ -116,6 +119,7 @@ export function VisitForm({
           />
           <Label htmlFor="visit-tour-notes">From the tour</Label>
           <Textarea id="visit-tour-notes" rows={7} value={tourNotes} onChange={(event) => setTourNotes(event.target.value)} placeholder="Your original notes from the tour" />
+          <TourLearningEditor value={tourLearning} onChange={setTourLearning} />
         </div>
       )}
 
