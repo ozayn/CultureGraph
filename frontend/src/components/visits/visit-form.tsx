@@ -33,6 +33,7 @@ export function VisitForm({
     visit?.visit_date ?? todayCalendarDate()
   );
   const [notes, setNotes] = useState(visit?.notes ?? "");
+  const [tourNotes, setTourNotes] = useState(visit?.tour_notes ?? "");
 
   async function saveVisit(includeNotes: boolean) {
     if (!museumName.trim() || !city.trim() || !visitDate) {
@@ -48,6 +49,7 @@ export function VisitForm({
       city: city.trim(),
       visit_date: visitDate,
       notes: includeNotes && notes.trim() ? notes.trim() : null,
+      tour_notes: includeNotes ? tourNotes.trim() || null : visit?.tour_notes ?? null,
     };
 
     try {
@@ -112,6 +114,8 @@ export function VisitForm({
             onChange={(event) => setNotes(event.target.value)}
             placeholder="What wing are you starting in?"
           />
+          <Label htmlFor="visit-tour-notes">From the tour</Label>
+          <Textarea id="visit-tour-notes" rows={7} value={tourNotes} onChange={(event) => setTourNotes(event.target.value)} placeholder="Your original notes from the tour" />
         </div>
       )}
 

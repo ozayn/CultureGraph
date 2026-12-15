@@ -76,6 +76,7 @@ describe("ProgressiveArtworkForm", () => {
         medium: null,
         museum_gallery: null,
         personal_notes: null,
+        tour_notes: null,
         visit_id: 1,
       });
       expect(prepareMock).toHaveBeenCalled();

@@ -21,6 +21,7 @@ import { EntryThumbnail } from "@/components/ui/entry-thumbnail";
 import { VisitForm } from "@/components/visits/visit-form";
 import { useAuth } from "@/contexts/auth-context";
 import { api } from "@/lib/api";
+import { TourNotes } from "@/components/ui/tour-notes";
 import {
   ENTITY_TYPE_ICONS,
   ENTITY_TYPE_LABELS,
@@ -249,6 +250,8 @@ export function VisitDetailClient({
             </Button>
           ) : null}
         </section>
+
+        <TourNotes notes={visit.tour_notes} />
 
         <section className="space-y-3">
           <div className="flex items-center justify-between gap-3">

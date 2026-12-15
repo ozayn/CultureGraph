@@ -32,6 +32,7 @@ import { Button } from "@/components/ui/button";
 import { CameraUpload } from "@/components/ui/camera-upload";
 import { Textarea } from "@/components/ui/textarea";
 import { api } from "@/lib/api";
+import { TourNotes } from "@/components/ui/tour-notes";
 import { resolveArtworkImageRaw, resolveArtworkImageUrl } from "@/lib/thumbnails";
 import { artworkDisplayTitle, extractLabelMetadataHints } from "@/lib/artwork-metadata";
 import { artworkHasImageRegion } from "@/lib/artwork-region";
@@ -482,6 +483,8 @@ export function ArtworkDetailClient({
           }}
         />
       </div>
+
+      <div className="px-4 sm:px-0"><TourNotes notes={artwork.tour_notes} /></div>
 
       <section className="px-4 sm:px-0">
         {canEdit ? (

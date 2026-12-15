@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
+import { Caveat, Geist, Geist_Mono, Source_Serif_4 } from "next/font/google";
 
 import { AppChrome } from "@/components/layout/app-chrome";
 import { ApiRuntimeConfig } from "@/components/providers/api-runtime-config";
@@ -20,6 +20,12 @@ const geistMono = Geist_Mono({
 const sourceSerif = Source_Serif_4({
   variable: "--font-source-serif",
   subsets: ["latin"],
+});
+
+const tourHandwriting = Caveat({
+  variable: "--font-tour-handwriting",
+  subsets: ["latin"],
+  display: "swap",
 });
 
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
@@ -82,7 +88,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} h-full antialiased`}
+      className={`${geistSans.variable} ${geistMono.variable} ${sourceSerif.variable} ${tourHandwriting.variable} h-full antialiased`}
     >
       <body className="min-h-full bg-background text-foreground" data-api-url={publicApiUrl}>
         <ApiRuntimeConfig apiUrl={publicApiUrl} />

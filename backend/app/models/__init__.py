@@ -38,6 +38,7 @@ class Visit(Base):
     city: Mapped[str] = mapped_column(String(255), nullable=False)
     visit_date: Mapped[date] = mapped_column(Date, nullable=False)
     notes: Mapped[str | None] = mapped_column(Text)
+    tour_notes: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(
         DateTime(timezone=True), server_default=func.now()
     )
@@ -79,6 +80,7 @@ class Artwork(Base):
     catalog_accession_number: Mapped[str | None] = mapped_column(String(64))
     catalog_rights_label: Mapped[str | None] = mapped_column(String(255))
     personal_notes: Mapped[str | None] = mapped_column(Text)
+    tour_notes: Mapped[str | None] = mapped_column(Text)
     enrichment_status: Mapped[str] = mapped_column(
         String(32), nullable=False, default="idle", server_default="idle"
     )

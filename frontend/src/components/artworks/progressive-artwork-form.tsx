@@ -61,6 +61,7 @@ export function ProgressiveArtworkForm({
   const [museumGallery, setMuseumGallery] = useState(artwork?.museum_gallery ?? "");
   const [medium, setMedium] = useState(artwork?.medium ?? "");
   const [personalNotes, setPersonalNotes] = useState(artwork?.personal_notes ?? "");
+  const [tourNotes, setTourNotes] = useState(artwork?.tour_notes ?? "");
   const [isHidden, setIsHidden] = useState(artwork?.is_hidden ?? false);
   const [photo, setPhoto] = useState<File | null>(null);
   const [pendingRegion, setPendingRegion] = useState<ArtworkImageRegion | null>(null);
@@ -168,6 +169,7 @@ export function ProgressiveArtworkForm({
         includeDetails && personalNotes.trim()
           ? personalNotes.trim()
           : artwork?.personal_notes ?? null,
+      tour_notes: includeDetails ? tourNotes.trim() || null : artwork?.tour_notes ?? null,
       visit_id: visitId ?? artwork?.visit_id ?? null,
     };
 
@@ -401,6 +403,10 @@ export function ProgressiveArtworkForm({
               rows={3}
               className="min-h-[4.5rem] resize-y"
             />
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="artwork-tour-notes">From the tour</Label>
+            <Textarea id="artwork-tour-notes" value={tourNotes} onChange={(event) => setTourNotes(event.target.value)} rows={5} placeholder="Your original notes from the tour" />
           </div>
           {artwork ? (
             <label className="flex items-center gap-3 text-sm">

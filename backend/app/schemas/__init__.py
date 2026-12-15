@@ -33,6 +33,7 @@ class VisitBase(BaseModel):
     city: str = Field(min_length=1, max_length=255)
     visit_date: date
     notes: str | None = None
+    tour_notes: str | None = None
 
 
 class VisitCreate(VisitBase):
@@ -44,6 +45,7 @@ class VisitUpdate(BaseModel):
     city: str | None = Field(default=None, min_length=1, max_length=255)
     visit_date: date | None = None
     notes: str | None = None
+    tour_notes: str | None = None
 
 
 class VisitRead(VisitBase):
@@ -139,6 +141,7 @@ class ArtworkBase(BaseModel):
     catalog_accession_number: str | None = None
     catalog_rights_label: str | None = None
     personal_notes: str | None = None
+    tour_notes: str | None = None
     label_image_url: str | None = None
     label_image_thumbnail_url: str | None = None
     label_ocr_text: str | None = None
@@ -173,6 +176,7 @@ class ArtworkUpdate(BaseModel):
     catalog_accession_number: str | None = None
     catalog_rights_label: str | None = None
     personal_notes: str | None = None
+    tour_notes: str | None = None
     visit_id: int | None = None
 
     @field_validator("title", mode="before")

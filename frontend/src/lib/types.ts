@@ -60,6 +60,7 @@ export interface Visit {
   city: string;
   visit_date: string;
   notes: string | null;
+  tour_notes?: string | null;
   created_at: string;
 }
 
@@ -100,6 +101,7 @@ export interface Artwork {
   catalog_accession_number: string | null;
   catalog_rights_label: string | null;
   personal_notes: string | null;
+  tour_notes?: string | null;
   label_image_url: string | null;
   label_image_thumbnail_url: string | null;
   label_ocr_text: string | null;
