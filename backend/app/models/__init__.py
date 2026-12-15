@@ -1,7 +1,7 @@
 import enum
 from datetime import date, datetime
 
-from sqlalchemy import Date, DateTime, Enum, Float, ForeignKey, JSON, String, Text, func
+from sqlalchemy import Boolean, Date, DateTime, Enum, Float, ForeignKey, JSON, String, Text, func, false
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.database import Base
@@ -52,6 +52,7 @@ class Artwork(Base):
     __tablename__ = "artworks"
 
     id: Mapped[int] = mapped_column(primary_key=True)
+    is_hidden: Mapped[bool] = mapped_column(Boolean, nullable=False, default=False, server_default=false())
     visit_id: Mapped[int | None] = mapped_column(ForeignKey("visits.id"), nullable=True)
     title: Mapped[str | None] = mapped_column(String(255), nullable=True)
     artist: Mapped[str | None] = mapped_column(String(255))

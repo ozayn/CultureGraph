@@ -61,6 +61,7 @@ export function ProgressiveArtworkForm({
   const [museumGallery, setMuseumGallery] = useState(artwork?.museum_gallery ?? "");
   const [medium, setMedium] = useState(artwork?.medium ?? "");
   const [personalNotes, setPersonalNotes] = useState(artwork?.personal_notes ?? "");
+  const [isHidden, setIsHidden] = useState(artwork?.is_hidden ?? false);
   const [photo, setPhoto] = useState<File | null>(null);
   const [pendingRegion, setPendingRegion] = useState<ArtworkImageRegion | null>(null);
   const [regionOpen, setRegionOpen] = useState(false);
@@ -154,6 +155,7 @@ export function ProgressiveArtworkForm({
     setLastAction(includeDetails ? "details" : "draft");
 
     const payload = {
+      ...(artwork ? { is_hidden: isHidden } : {}),
       title: title.trim() || null,
       artist: includeDetails && artist.trim() ? artist.trim() : null,
       year_period: includeDetails && yearPeriod.trim() ? yearPeriod.trim() : null,
@@ -400,6 +402,17 @@ export function ProgressiveArtworkForm({
               className="min-h-[4.5rem] resize-y"
             />
           </div>
+          {artwork ? (
+            <label className="flex items-center gap-3 text-sm">
+              <input
+                type="checkbox"
+                checked={isHidden}
+                onChange={(event) => setIsHidden(event.target.checked)}
+                className="size-4"
+              />
+              Hide from artwork lists
+            </label>
+          ) : null}
           {recordArtwork ? (
             <Button
               type="button"

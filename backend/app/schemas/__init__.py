@@ -113,6 +113,7 @@ def _normalize_artwork_title(value: str | None) -> str | None:
 
 
 class ArtworkBase(BaseModel):
+    is_hidden: bool = False
     title: str | None = Field(default=None, max_length=255)
     artist: str | None = None
     year_period: str | None = None
@@ -155,6 +156,7 @@ class ArtworkCreate(ArtworkBase):
 
 
 class ArtworkUpdate(BaseModel):
+    is_hidden: bool = False
     title: str | None = Field(default=None, max_length=255)
     artist: str | None = None
     year_period: str | None = None

@@ -56,7 +56,7 @@ def _get_artwork_or_404(db: Session, artwork_id: int) -> Artwork:
 
 @router.get("", response_model=list[ArtworkRead])
 def list_artworks(visit_id: int | None = None, db: Session = Depends(get_db)) -> list[Artwork]:
-    query = db.query(Artwork)
+    query = db.query(Artwork).filter(Artwork.is_hidden.is_(False))
     if visit_id is not None:
         query = query.filter(Artwork.visit_id == visit_id)
     return query.order_by(Artwork.created_at.desc()).all()

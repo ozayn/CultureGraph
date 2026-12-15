@@ -72,6 +72,7 @@ export interface Museum {
 }
 
 export interface Artwork {
+  is_hidden?: boolean;
   id: number;
   visit_id: number | null;
   title: string | null;
